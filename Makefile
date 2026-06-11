@@ -9,14 +9,6 @@ build :
 test :
 	dune runtest
 
-.PHONY : coverage
-coverage :
-	find . -name '*.coverage' | xargs rm -f
-	dune runtest --instrument-with bisect_ppx --force
-	bisect-ppx-report html --expect src/ --do-not-expect src/lambdasoup.ml
-	bisect-ppx-report summary
-	@echo See _coverage/index.html
-
 BS4_MISSING := Beautiful Soup not installed. Skipping Python performance test.
 
 .PHONY : performance-test
